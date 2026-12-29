@@ -36,7 +36,7 @@ jobs:
             echo "list<<EOF"
             echo "${IMAGE}:${GITHUB_SHA}"
             echo "${IMAGE}:${short}"
-            if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ]; then
               echo "${IMAGE}:latest"
             fi
             echo "EOF"
