@@ -7,7 +7,7 @@ import Logo from "@/components/Logo";
 function NavTitle({ module: label }: { module: string }) {
   return (
     <span className="flex items-center gap-2">
-      <Logo height={18} />
+      <Logo height={28} />
       <span className="text-[14px] font-medium text-fd-muted-foreground">{label}</span>
     </span>
   );

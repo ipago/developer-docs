@@ -1,47 +1,29 @@
+import wordmark from "@/assets/ipago-wordmark.svg";
+
 /**
- * The iPago logo. Paths are the brand artwork; do not hand-edit them.
+ * The iPago wordmark, for light surfaces: the docs have no dark theme.
  *
- * The letterforms take currentColor, so the mark inherits its container's text
- * colour. The accent dot reads --logo-dot, which lets a dark surface lighten it
- * without a second copy of the artwork.
+ * The file is a copy of the marketing site's, drawn by its
+ * scripts/brand/generate.mjs. It is an <img>, not inline SVG, because the
+ * sidebar and the mobile bar each hold a logo and inline copies would share a
+ * mask id.
  */
 export default function Logo({
   className = "",
-  markSize = 30,
-  height = 22,
-  markOnly = false,
+  height = 28,
 }: {
   className?: string;
-  /** Side length of the square icon, in px. Only used with markOnly. */
-  markSize?: number;
-  /** Height of the wordmark, in px. Legible down to 14. */
+  /** Height in px, from the dot of the i to the tail of the g. */
   height?: number;
-  markOnly?: boolean;
 }) {
-  if (markOnly) {
-    return (
-      <svg
-        viewBox="0 0 1000 1000"
-        width={markSize}
-        height={markSize}
-        role="img"
-        aria-label="iPago"
-        className={`shrink-0 ${className}`}
-      >
-        <rect width="1000" height="1000" rx="225.0" fill="#3d5afe"/><g transform="translate(380.7 810.0) scale(0.8319 -0.8319)"><path d="M58.4 0.0V540.1H227.4V0.0ZM143.4 594.1Q105.1 594.1 80.4 613.9Q55.7 633.6 55.7 669.7Q55.7 706.0 80.4 725.6Q105.1 745.3 143.4 745.3Q181.8 745.3 206.5 725.6Q231.1 706.0 231.1 669.7Q231.1 633.6 206.5 613.9Q181.8 594.1 143.4 594.1Z" fill="#ffffff"/></g>
-      </svg>
-    );
-  }
-
   return (
-    <svg
-      viewBox="0 0 2874.6 912.6"
-      role="img"
-      aria-label="iPago"
+    // eslint-disable-next-line @next/next/no-img-element -- a static SVG; next/image adds nothing here
+    <img
+      src={wordmark.src}
+      alt="iPago"
+      width={Math.round((height * 296) / 120)}
+      height={height}
       className={`shrink-0 ${className}`}
-      style={{ height, width: "auto", display: "block" }}
-    >
-      <g transform="translate(-58.4 735.6) scale(1 -1)"><g fill="currentColor"><path transform="translate(0.0 0)" d="M62.9 0.0V536.3H209.9V0.0ZM136.9 599.3Q102.5 599.3 80.5 617.2Q58.4 635.1 58.4 667.4Q58.4 700.0 80.5 717.8Q102.5 735.6 136.9 735.6Q171.2 735.6 193.2 717.8Q215.3 700.0 215.3 667.4Q215.3 635.1 193.2 617.2Q171.2 599.3 136.9 599.3Z"/><path transform="translate(243.0 0)" d="M62.9 -167.0V536.3H202.6L208.1 445.3H216.1Q232.6 490.4 277.3 518.1Q322.0 545.7 382.1 545.7Q431.6 545.7 471.6 526.9Q511.6 508.0 540.6 472.4Q569.6 436.9 585.1 385.2Q600.6 333.6 600.6 268.0Q600.6 180.7 573.4 118.2Q546.3 55.7 497.1 23.0Q447.9 -9.7 382.1 -9.7Q342.4 -9.7 308.6 2.7Q274.9 15.1 251.1 38.1Q227.3 61.0 216.1 90.4H209.9V-167.0ZM325.6 109.0Q367.3 109.0 395.0 128.3Q422.7 147.6 436.6 183.6Q450.4 219.7 450.4 268.0Q450.4 317.0 437.3 352.6Q424.1 388.1 397.1 407.4Q370.1 426.7 329.1 426.7Q289.9 426.7 263.1 409.4Q236.3 392.1 223.1 362.0Q209.9 331.9 209.9 294.4V241.3Q209.9 202.4 223.8 172.8Q237.7 143.1 263.8 126.1Q289.9 109.0 325.6 109.0Z"/><path transform="translate(863.0 0)" d="M254.1 -9.4Q205.4 -9.4 165.1 9.4Q124.7 28.3 95.7 63.9Q66.7 99.4 51.2 151.1Q35.7 202.7 35.7 268.3Q35.7 356.3 63.2 418.4Q90.7 480.6 139.7 513.3Q188.7 546.0 254.1 546.0Q294.6 546.0 328.0 533.6Q361.4 521.1 385.4 498.7Q409.3 476.3 420.1 445.9H428.1L433.7 536.3H573.4V0.0H433.7L428.1 91.0H420.1Q403.7 45.9 359.1 18.2Q314.6 -9.4 254.1 -9.4ZM307.1 109.6Q347.1 109.6 373.6 127.0Q400.0 144.4 413.2 174.4Q426.4 204.4 426.4 241.9V295.0Q426.4 333.9 412.5 363.6Q398.6 393.4 372.5 410.4Q346.4 427.3 310.7 427.3Q269.0 427.3 241.3 408.0Q213.6 388.7 199.7 353.1Q185.9 317.6 185.9 268.3Q185.9 220.3 199.0 184.2Q212.1 148.1 239.1 128.9Q266.1 109.6 307.1 109.6Z"/><path transform="translate(1491.0 0)" d="M283.9 -177.0Q213.3 -177.0 162.3 -156.7Q111.3 -136.4 82.1 -99.6Q52.9 -62.9 48.7 -13.7H190.4Q193.6 -31.1 206.4 -44.5Q219.1 -57.9 239.6 -65.2Q260.1 -72.6 287.4 -72.6Q331.7 -72.6 358.1 -60.1Q384.4 -47.6 396.0 -23.4Q407.6 0.7 407.6 35.7V116.3H400.6Q385.1 75.6 342.8 50.0Q300.4 24.4 243.0 24.4Q196.3 24.4 158.1 42.1Q120.0 59.7 92.4 93.2Q64.7 126.7 49.7 174.9Q34.7 223.1 34.7 285.0Q34.7 367.1 60.9 425.7Q87.0 484.3 134.0 515.3Q181.0 546.3 243.0 546.3Q297.6 546.3 340.6 522.1Q383.7 497.9 400.6 454.7H408.6L412.7 536.3H554.6V64.3Q554.6 -23.7 521.3 -76.9Q488.0 -130.1 427.2 -153.6Q366.4 -177.0 283.9 -177.0ZM297.7 143.4Q334.0 143.4 358.2 159.0Q382.4 174.6 394.6 201.3Q406.9 228.0 406.9 261.3V309.3Q406.9 344.7 393.9 371.3Q381.0 397.9 357.3 412.7Q333.6 427.6 301.3 427.6Q262.3 427.6 236.4 410.0Q210.6 392.4 197.7 360.3Q184.9 328.1 184.9 285.0Q184.9 242.1 197.0 210.4Q209.1 178.6 234.3 161.0Q259.4 143.4 297.7 143.4Z"/><path transform="translate(2102.0 0)" d="M301.7 -9.4Q241.0 -9.4 191.9 9.2Q142.7 27.9 107.0 64.1Q71.3 100.3 52.0 151.6Q32.7 203.0 32.7 267.7Q32.7 351.0 64.6 413.3Q96.6 475.6 156.9 510.6Q217.3 545.7 301.7 545.7Q362.1 545.7 411.3 527.1Q460.4 508.4 495.9 472.2Q531.3 436.0 550.6 384.9Q569.9 333.7 569.9 268.0Q569.9 185.7 538.1 123.2Q506.3 60.7 446.4 25.6Q386.6 -9.4 301.7 -9.4ZM301.4 110.1Q337.4 110.1 364.5 127.4Q391.6 144.7 406.4 179.9Q421.1 215.1 421.1 268.0Q421.1 307.9 412.9 337.5Q404.6 367.1 388.8 387.1Q373.0 407.0 351.2 416.7Q329.4 426.4 301.7 426.4Q265.7 426.4 238.5 409.0Q211.3 391.6 196.4 356.7Q181.4 321.9 181.4 267.7Q181.4 228.1 189.7 198.5Q198.0 168.9 213.9 149.2Q229.9 129.6 252.1 119.9Q274.4 110.1 301.4 110.1Z"/></g><circle cx="2833.0" cy="100" r="100" fill="var(--logo-dot, #3d5afe)"/></g>
-    </svg>
+    />
   );
 }
